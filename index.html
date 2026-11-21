@@ -3,35 +3,548 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arkly · Welcome</title>
+  <title>Arkly · Start saving</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="welcome-body">
-  <!-- Screen 1: Welcome -->
-  <main class="welcome">
+<body class="dark-body">
+  <!-- All the onboarding screens live inside this one <main>.
+       Every screen has the class "onboarding-screen" and its own id.
+       Only one shows at a time: the others have the "hidden" attribute,
+       and script.js switches between them. -->
+  <main>
 
-    <!-- Top row: logo on the left, onboarding progress on the right -->
-    <header class="welcome-top">
-      <p class="logo-small">ARKLY</p>
-      <p class="step-count">Step 1 of 8</p>
-    </header>
+    <!-- Screen 1: Welcome -->
+    <section class="dark-screen onboarding-screen" id="screen-welcome">
 
-    <!-- Big headline: the tagline, in two colours -->
-    <h1 class="welcome-title">
-      Build. Save.
-      <span class="welcome-accent">Secure Your Future.</span>
-    </h1>
-    <p class="welcome-intro">Tell us what you're saving for, and we'll help you get there one small step at a time.</p>
+      <!-- Top row: logo on the left, onboarding progress on the right -->
+      <header class="screen-top">
+        <p class="logo-small">ARKLY</p>
+        <p class="step-count">Step 1 of 8</p>
+      </header>
 
-    <!-- Picture: a wallet with an Arkly card -->
-    <img class="welcome-art" src="images/welcome-wallet.svg" alt="">
+      <!-- Big headline: the tagline, in two colours -->
+      <h1 class="welcome-title" tabindex="-1">
+        Build. Save.
+        <span class="welcome-accent">Secure Your Future.</span>
+      </h1>
+      <p class="welcome-intro">Tell us what you're saving for, and we'll help you get there one small step at a time.</p>
 
-    <!-- The one action on this screen -->
-    <button class="btn-light" type="button">
-      Start my first goal <span aria-hidden="true">→</span>
-    </button>
-    <p class="small-note welcome-note">Your first goal is about 90 seconds away.</p>
+      <!-- Picture: a wallet with an Arkly card -->
+      <img class="welcome-art" src="images/welcome-wallet.svg" alt="" width="320" height="300">
+
+      <!-- The one action on this screen -->
+      <button class="btn-light" type="button" id="start-button">
+        Start my first goal <span aria-hidden="true">→</span>
+      </button>
+      <p class="small-note dark-note">Your first goal is about 90 seconds away.</p>
+
+    </section>
+
+    <!-- Screen 2: Who are you? (hidden until script.js shows it) -->
+    <section class="dark-screen onboarding-screen" id="screen-who" hidden>
+
+      <header class="screen-top">
+        <button class="back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+        <p class="step-count">Step 2 of 8</p>
+      </header>
+
+      <!-- A fieldset groups the three choices. Its legend is the question,
+           so a screen reader says "Who are you?" before reading the options. -->
+      <fieldset class="choice-group" aria-describedby="who-hint">
+        <legend class="choice-legend">
+          <h1 class="screen-title" tabindex="-1">Who are you?</h1>
+        </legend>
+        <p class="screen-intro" id="who-hint">Pick the one that fits you best. It helps us build Arkly around how you earn.</p>
+
+        <!-- Each card is a <label> wrapped around a real radio button.
+           All three share name="user-type", so only one can be picked. -->
+        <div class="choice-list">
+
+          <label class="choice-card">
+            <input class="choice-input" type="radio" name="user-type" value="student">
+            <span class="choice-text">
+              <span class="choice-title">Student</span>
+              <span class="choice-hint">Save from your allowance and side hustles.</span>
+            </span>
+          </label>
+
+          <label class="choice-card">
+            <input class="choice-input" type="radio" name="user-type" value="salaried">
+            <span class="choice-text">
+              <span class="choice-title">Salaried worker</span>
+              <span class="choice-hint">Save a little from every payday.</span>
+            </span>
+          </label>
+
+          <label class="choice-card">
+            <input class="choice-input" type="radio" name="user-type" value="business">
+            <span class="choice-text">
+              <span class="choice-title">Business owner</span>
+              <span class="choice-hint">Save from good sales days.</span>
+            </span>
+          </label>
+
+        </div>
+      </fieldset>
+
+      <!-- The one action on this screen. It starts "disabled" (greyed out,
+           can't be pressed). script.js switches it on once a card is picked.
+           Pressing it opens Screen 3. -->
+      <button class="btn-light push-down" type="button" id="who-continue" disabled>
+        Name my dream <span aria-hidden="true">→</span>
+      </button>
+      <p class="small-note dark-note">You can change this later.</p>
+
+    </section>
+
+    <!-- Screen 3: Name your dream (hidden until script.js shows it) -->
+    <section class="dark-screen onboarding-screen" id="screen-dream" hidden>
+
+      <header class="screen-top">
+        <button class="back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+        <p class="step-count">Step 3 of 8</p>
+      </header>
+
+      <h1 class="screen-title" tabindex="-1">Name your dream</h1>
+      <p class="screen-intro">What are you saving for, and how much will it cost?</p>
+
+      <!-- A form groups the inputs. "novalidate" switches off the browser's
+           own pop-up warnings, so we can show Arkly's kinder messages instead. -->
+      <form class="screen-form" id="dream-form" novalidate>
+
+        <!-- Field 1: the goal's name. The label's "for" matches the input's "id". -->
+        <div class="field">
+          <label class="field-label" for="goal-name">What are you saving for?</label>
+          <input class="field-input" type="text" id="goal-name" maxlength="40"
+                 autocomplete="off" aria-describedby="goal-name-error">
+          <p class="field-error" id="goal-name-error" hidden></p>
+        </div>
+
+        <!-- Quick ideas: tapping one fills in the goal name -->
+        <p class="chip-label" id="idea-label">Or tap an idea:</p>
+        <div class="chip-list" role="group" aria-labelledby="idea-label">
+          <button class="chip" type="button">Rent</button>
+          <button class="chip" type="button">Laptop</button>
+          <button class="chip" type="button">School fees</button>
+          <button class="chip" type="button">Emergency fund</button>
+          <button class="chip" type="button">Business stock</button>
+        </div>
+
+        <!-- Field 2: the target amount, in naira -->
+        <div class="field">
+          <label class="field-label" for="goal-amount">How much do you need, in naira?</label>
+          <div class="amount-box">
+            <span class="amount-sign" aria-hidden="true">₦</span>
+            <input class="field-input amount-input" type="number" id="goal-amount"
+                   inputmode="numeric" min="1000" max="100000000" step="1"
+                   aria-describedby="goal-amount-hint goal-amount-error">
+          </div>
+          <p class="field-hint" id="goal-amount-hint">Whole naira, no commas. At least ₦1,000.</p>
+          <p class="field-error" id="goal-amount-error" hidden></p>
+        </div>
+
+        <!-- The one action on this screen. type="submit" sends the form,
+             so pressing Enter in a box works too. -->
+        <button class="btn-light push-down" type="submit">
+          See my weekly plan <span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p class="small-note dark-note">You can go back and change it before your first save.</p>
+
+    </section>
+
+    <!-- Screen 4: ₦X a week -->
+    <section class="dark-screen onboarding-screen" id="screen-weekly" hidden>
+
+      <header class="screen-top">
+        <button class="back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+        <p class="step-count">Step 4 of 8</p>
+      </header>
+
+      <!-- script.js fills in the empty spans with what the user typed -->
+      <h1 class="screen-title" tabindex="-1">
+        Let's save for your
+        <span class="title-accent" id="weekly-goal-name"></span>
+      </h1>
+      <p class="screen-intro">Your target: <strong id="weekly-goal-amount"></strong></p>
+
+      <!-- How soon? Three choice cards, the same component as Screen 2.
+           6 months starts picked, so there's an answer straight away. -->
+      <fieldset class="choice-group timeframe-group">
+        <legend class="field-label">How soon do you want it?</legend>
+
+        <div class="choice-list choice-list-compact">
+
+          <label class="choice-card">
+            <input class="choice-input" type="radio" name="timeframe" value="3">
+            <span class="choice-text">
+              <span class="choice-title">3 months</span>
+              <span class="choice-hint">Fastest, bigger weekly saves</span>
+            </span>
+          </label>
+
+          <label class="choice-card">
+            <input class="choice-input" type="radio" name="timeframe" value="6" checked>
+            <span class="choice-text">
+              <span class="choice-title">6 months</span>
+              <span class="choice-hint">A steady middle path</span>
+            </span>
+          </label>
+
+          <label class="choice-card">
+            <input class="choice-input" type="radio" name="timeframe" value="12">
+            <span class="choice-text">
+              <span class="choice-title">12 months</span>
+              <span class="choice-hint">Gentlest on your pocket</span>
+            </span>
+          </label>
+
+        </div>
+      </fieldset>
+
+      <!-- The answer. script.js fills in the empty spans, and updates them
+           every time a different timeframe is picked. aria-live="polite"
+           makes screen readers read out the new answer when it changes. -->
+      <div class="result-card" aria-live="polite">
+        <p class="result-lead">Save</p>
+        <p class="result-amount"><span id="weekly-amount"></span> a week</p>
+        <p class="result-detail">to reach your <span id="weekly-result-goal"></span> by <span id="weekly-finish"></span></p>
+      </div>
+      <p class="small-note dark-note">We round up to the next naira, so you never fall short.</p>
+
+      <!-- The one action on this screen: opens Screen 5 -->
+      <button class="btn-light push-down" type="button" id="weekly-continue">
+        Set up saving <span aria-hidden="true">→</span>
+      </button>
+
+    </section>
+
+    <!-- Screen 5: Auto-save preview (a preview only: nothing connects to a bank) -->
+    <section class="dark-screen onboarding-screen" id="screen-autosave" hidden>
+
+      <header class="screen-top">
+        <button class="back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+        <p class="step-count">Step 5 of 8</p>
+      </header>
+
+      <h1 class="screen-title" tabindex="-1">Let saving happen on its own</h1>
+      <p class="screen-intro">Arkly can put money aside for you, so you don't have to remember. Take a look at how it would work.</p>
+
+      <!-- The on/off switch. Underneath, it's a real checkbox.
+           role="switch" makes screen readers say "on" or "off" instead of
+           "checked". The track and thumb are just the drawing. -->
+      <label class="switch">
+        <input class="switch-input" type="checkbox" role="switch" id="autosave-toggle">
+        <span class="switch-text">
+          <span class="choice-title">Auto-save</span>
+          <span class="choice-hint">We move money into your goal for you.</span>
+        </span>
+        <span class="switch-track" aria-hidden="true">
+          <span class="switch-thumb"></span>
+        </span>
+      </label>
+
+      <!-- Shown while the switch is off -->
+      <p class="screen-intro" id="autosave-off-note">No pressure. You can always add money yourself, whenever it suits you.</p>
+
+      <!-- Shown while the switch is on (script.js decides, using if/else) -->
+      <div class="autosave-options" id="autosave-options" hidden>
+
+        <fieldset class="choice-group">
+          <legend class="field-label">How often?</legend>
+          <div class="choice-list choice-list-compact choice-list-row">
+
+            <label class="choice-card">
+              <input class="choice-input" type="radio" name="frequency" value="weekly" checked>
+              <span class="choice-text">
+                <span class="choice-title">Weekly</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input class="choice-input" type="radio" name="frequency" value="monthly">
+              <span class="choice-text">
+                <span class="choice-title">Monthly</span>
+              </span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Which day? Only one of these two shows, depending on Weekly or Monthly -->
+        <div class="field field-spaced" id="weekday-field">
+          <label class="field-label" for="weekday-select">Which day of the week?</label>
+          <select class="field-input" id="weekday-select">
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option selected>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+          </select>
+        </div>
+
+        <div class="field field-spaced" id="monthday-field" hidden>
+          <label class="field-label" for="monthday-select">Which day of the month?</label>
+          <select class="field-input" id="monthday-select">
+            <option>1st</option>
+            <option>5th</option>
+            <option>10th</option>
+            <option>15th</option>
+            <option>20th</option>
+            <option selected>25th</option>
+            <option>28th</option>
+          </select>
+          <p class="field-hint">Tip: pick the day after you usually get paid.</p>
+        </div>
+
+        <!-- The summary line. script.js rewrites it every time a choice changes. -->
+        <div class="result-card" aria-live="polite">
+          <p class="result-lead">Arkly would save</p>
+          <p class="result-amount" id="autosave-amount"></p>
+          <p class="result-detail" id="autosave-when"></p>
+        </div>
+
+      </div>
+
+      <!-- Pausing is normal. This note is always visible. -->
+      <div class="pause-note">
+        <p class="pause-title">Money tight this week?</p>
+        <p class="pause-text">Pause any time with one tap, and pick up again when you're ready. Your goal waits for you, and nothing you've saved is lost.</p>
+      </div>
+
+      <!-- The one action on this screen: opens Screen 6 -->
+      <button class="btn-light push-down" type="button" id="autosave-continue">
+        Confirm it's me <span aria-hidden="true">→</span>
+      </button>
+      <p class="small-note dark-note">This is a preview. Nothing is connected to your bank.</p>
+
+    </section>
+
+    <!-- Screen 6: Verify your identity
+         DEMO ONLY. Nothing typed here is sent anywhere or saved.
+         The real check (against NIBSS for BVN, NIMC for NIN) comes in
+         Phase 3, through a licensed KYC provider's test system. -->
+    <section class="dark-screen onboarding-screen" id="screen-verify" hidden>
+
+      <header class="screen-top">
+        <button class="back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+        <p class="step-count">Step 6 of 8</p>
+      </header>
+
+      <!-- A clear demo warning, so testers never type a real number -->
+      <p class="demo-banner" role="note">
+        <strong>Demo only.</strong> Nothing you type here is sent or saved. Please type a made-up 11-digit number, not your real BVN or NIN.
+      </p>
+
+      <h1 class="screen-title" tabindex="-1">Confirm it's really you</h1>
+      <p class="screen-intro">One quick check before your first save. Pick the number you know best.</p>
+
+      <form class="screen-form" id="verify-form" novalidate>
+
+        <fieldset class="choice-group">
+          <legend class="field-label">Which number will you use?</legend>
+          <div class="choice-list choice-list-compact choice-list-row">
+
+            <label class="choice-card">
+              <input class="choice-input" type="radio" name="id-type" value="BVN" checked>
+              <span class="choice-text">
+                <span class="choice-title">BVN</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input class="choice-input" type="radio" name="id-type" value="NIN">
+              <span class="choice-text">
+                <span class="choice-title">NIN</span>
+              </span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- The number. type="text" (not "number") so a number starting
+             with 0 keeps its 0, and inputmode="numeric" for the number pad. -->
+        <div class="field field-spaced">
+          <label class="field-label" for="id-number" id="id-number-label">Your 11-digit BVN</label>
+          <input class="field-input" type="text" id="id-number" inputmode="numeric"
+                 maxlength="13" autocomplete="off" spellcheck="false"
+                 aria-describedby="id-number-hint id-number-error">
+          <p class="field-hint" id="id-number-hint">Don't know it? Dial *565*0# from the phone number linked to your bank.</p>
+          <p class="field-error" id="id-number-error" hidden></p>
+        </div>
+
+        <!-- Why we ask: honest reasons build trust -->
+        <div class="pause-note">
+          <p class="pause-title">Why we ask</p>
+          <p class="pause-text">The law asks every Nigerian savings app to check who you are. It stops anyone opening savings in your name. Your BVN or NIN doesn't let us see your bank balance or move your money.</p>
+        </div>
+
+        <!-- Says "Checking your BVN..." while the pretend check runs.
+             role="status" makes screen readers read it out. -->
+        <p class="field-hint verify-status" id="verify-status" role="status"></p>
+
+        <button class="btn-light push-down" type="submit" id="verify-button">Check my number</button>
+      </form>
+
+      <!-- Shown after the pretend check -->
+      <div class="result-card verify-success" id="verify-success" hidden>
+        <h2 class="result-amount" tabindex="-1" id="verify-success-title"><span aria-hidden="true">✓</span> Verified</h2>
+        <p class="result-detail">Thanks, that's all we need. Next up: your first save.</p>
+      </div>
+
+      <!-- Appears after "Verified": opens Screen 7 -->
+      <button class="btn-light push-down" type="button" id="verify-continue" hidden>
+        Make my first save <span aria-hidden="true">→</span>
+      </button>
+
+      <p class="small-note dark-note">Demo: no real check happens. We never keep the number.</p>
+
+    </section>
+
+    <!-- Screen 7: First save
+         PRACTICE MONEY ONLY. No real naira moves anywhere. -->
+    <section class="dark-screen onboarding-screen" id="screen-first-save" hidden>
+
+      <header class="screen-top">
+        <button class="back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+        <p class="step-count">Step 7 of 8</p>
+      </header>
+
+      <p class="demo-banner" role="note">
+        <strong>Practice money.</strong> This first save is pretend. No real naira moves, and nothing is charged.
+      </p>
+
+      <h1 class="screen-title" tabindex="-1">Make your first save</h1>
+      <p class="screen-intro">Start small. Every naira counts towards your <span id="first-save-goal"></span>.</p>
+
+      <form class="screen-form" id="first-save-form" novalidate>
+
+        <!-- Four amount choices: real radio buttons again, because it's "pick one" -->
+        <fieldset class="choice-group">
+          <legend class="field-label">How much to start with?</legend>
+          <div class="choice-grid">
+
+            <label class="choice-card">
+              <input class="choice-input" type="radio" name="first-amount" value="500">
+              <span class="choice-text">
+                <span class="choice-title">₦500</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input class="choice-input" type="radio" name="first-amount" value="1000" checked>
+              <span class="choice-text">
+                <span class="choice-title">₦1,000</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input class="choice-input" type="radio" name="first-amount" value="weekly">
+              <span class="choice-text">
+                <span class="choice-title" id="weekly-choice-amount"></span>
+                <span class="choice-hint">Your weekly amount</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input class="choice-input" type="radio" name="first-amount" value="custom">
+              <span class="choice-text">
+                <span class="choice-title">Other</span>
+                <span class="choice-hint">Type your own</span>
+              </span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Only shown when "Other" is picked -->
+        <div class="field field-spaced" id="custom-amount-field" hidden>
+          <label class="field-label" for="custom-amount">Your amount, in naira</label>
+          <div class="amount-box">
+            <span class="amount-sign" aria-hidden="true">₦</span>
+            <input class="field-input amount-input" type="number" id="custom-amount"
+                   inputmode="numeric" min="100" step="1"
+                   aria-describedby="custom-amount-hint custom-amount-error">
+          </div>
+          <p class="field-hint" id="custom-amount-hint">Whole naira, at least ₦100.</p>
+          <p class="field-error" id="custom-amount-error" hidden></p>
+        </div>
+
+        <!-- How much of the goal this save covers. script.js sets the
+             orange fill's width, like "0.4%", and the words under it. -->
+        <div class="save-progress">
+          <div class="save-bar" id="save-bar" role="progressbar"
+               aria-label="Share of your goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="save-bar-fill" id="save-bar-fill"></div>
+          </div>
+          <p class="save-bar-text" id="save-bar-text"></p>
+        </div>
+
+        <!-- Its words change to match the amount: "Save ₦1,000 now" -->
+        <button class="btn-light push-down" type="submit" id="save-button">Save now</button>
+      </form>
+
+      <p class="small-note dark-note">Practice money only. Real saving comes later, with a licensed partner bank.</p>
+
+    </section>
+
+    <!-- Screen 8: Celebration -->
+    <section class="dark-screen onboarding-screen" id="screen-celebrate" hidden>
+
+      <header class="screen-top">
+        <p class="logo-small">ARKLY</p>
+        <p class="step-count">Step 8 of 8</p>
+      </header>
+
+      <!-- The celebration: a badge that pops in, with confetti bursting out.
+           Pure decoration, so screen readers skip it (aria-hidden). -->
+      <div class="celebrate-hero" aria-hidden="true">
+        <div class="confetti">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="celebrate-badge">✓</div>
+      </div>
+
+      <h1 class="screen-title celebrate-title" tabindex="-1">You've started!</h1>
+
+      <!-- script.js writes these with template literals -->
+      <p class="celebrate-message" id="celebrate-message"></p>
+
+      <div class="save-progress celebrate-bar">
+        <div class="save-bar" id="celebrate-bar" role="progressbar"
+             aria-label="Share of your goal saved" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="save-bar-fill" id="celebrate-bar-fill"></div>
+        </div>
+        <p class="save-bar-text celebrate-centre" id="celebrate-bar-text"></p>
+      </div>
+
+      <p class="screen-intro celebrate-centre" id="celebrate-next"></p>
+
+      <!-- Goes to the home screen. For now that's the dashboard design,
+           which still shows sample data. -->
+      <a class="btn-light push-down" href="dashboard.html">
+        Go to my home <span aria-hidden="true">→</span>
+      </a>
+      <p class="small-note dark-note">Practice money only. Your home screen shows sample data for now.</p>
+
+    </section>
 
   </main>
+
+  <!-- For testing only. Hidden unless the address ends in ?test
+       (or type startOver() in the Console). Clears everything. -->
+  <button class="test-button" type="button" id="start-over" hidden>Start over (testing)</button>
+
+  <!-- For testing only: how long the tester took to name their dream.
+       Shows in the bottom left once Screen 3 is done, only with ?test. -->
+  <p class="test-timer" id="test-timer" hidden></p>
+
+  <!-- JavaScript goes last, just before </body>, so every element above
+       already exists when the script looks for it. -->
+  <script src="script.js"></script>
 </body>
 </html>

@@ -17,3 +17,7 @@ node_modules/
 # For later phases: secret keys and passwords. These must NEVER go to GitHub.
 .env
 .env.*
+
+# The design reference picture. It's inspiration, not Arkly's own artwork,
+# so it stays on this computer and isn't published with the app (Lesson 14).
+images/reference.jpg

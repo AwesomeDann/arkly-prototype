@@ -25,12 +25,29 @@
   /* Dark screens, like Welcome (Lesson 3, 21 Nov 2026) */
   --arkly-peach: #FFB48F;           /* highlight words on dark screens */
   --text-on-dark: #F5C6AE;          /* softer text on dark screens */
+
+  /* Choice cards on dark screens (Lesson 5, 21 Nov 2026) */
+  --ember-card: #6B2710;            /* card background, a step lighter than ember */
+  --ember-line: #9A4A2A;            /* card edge before it's picked */
 }
 
 /* ---------- Page basics ---------- */
 
 * {
   box-sizing: border-box;
+}
+
+/* Anything with the "hidden" attribute stays hidden, even if another
+   rule (like display: flex) says otherwise. JavaScript uses this to
+   show one onboarding screen at a time. */
+[hidden] {
+  display: none !important;
+}
+
+/* A heading that JavaScript moves focus to (tabindex="-1") doesn't need
+   a ring: it isn't something you can press. Real buttons keep theirs. */
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 body {
@@ -87,24 +104,30 @@ body {
   color: var(--text-note);
 }
 
-/* ---------- Welcome screen (dark, like images/reference.jpg) ---------- */
+/* ---------- Dark screens (all 8 onboarding screens) ---------- */
+/* Every onboarding screen uses this dark ember style,
+   like images/reference.jpg. */
 
-.welcome-body {
+.dark-body {
   background: var(--arkly-ember);
 }
 
-/* A column that is always at least the full height of the phone */
-.welcome {
+/* A column that is always at least the full height of the phone.
+   100svh is the height you can actually see on a phone, with the address
+   bar showing. Older browsers don't know svh, so they use 100vh instead. */
+.dark-screen {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100svh;
   max-width: 420px;
   margin: 0 auto;
   padding: 24px 24px 40px;
   color: var(--white);
 }
 
-.welcome-top {
+/* Top row: logo on the left, "Step X of 8" on the right */
+.screen-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -123,6 +146,85 @@ body {
   font-size: 13px;
   color: var(--text-on-dark);
 }
+
+/* Small note on a dark screen: centred, softer light text */
+.dark-note {
+  text-align: center;
+  color: var(--text-on-dark);
+}
+
+/* Pushes a button down to the bottom of a dark screen */
+.push-down {
+  margin-top: auto;
+}
+
+/* Back button: top left of screens 2 to 7. A real button, so Tab and
+   Enter work, and big enough to tap (at least 44px tall). */
+.back-button {
+  min-height: 44px;
+  margin: -8px 0 -8px -8px;
+  padding: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--text-on-dark);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .back-button:hover {
+    color: var(--white);
+  }
+}
+
+.back-button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 0;
+}
+
+/* "Start over (testing)": only for testers, so small and in a corner */
+.test-button {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  padding: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--white);
+  background: var(--ember-card);
+  border: 2px dashed var(--text-on-dark);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* In testing mode, leave room at the bottom so the button covers nothing */
+.testing .dark-screen {
+  padding-bottom: 80px;
+}
+
+.test-button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* "Dream named in 52s": the test timer, bottom left (testing mode only) */
+.test-timer {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  margin: 0;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--arkly-ember);
+  background: var(--arkly-peach);
+  border-radius: 8px;
+}
+
+/* ---------- Screen 1: Welcome ---------- */
 
 .welcome-title {
   margin: 40px 0 0;
@@ -156,6 +258,574 @@ body {
   object-fit: contain;
 }
 
+/* ---------- Screen 2: Who are you? ---------- */
+
+/* Heading for screens after Welcome: big, but smaller than the tagline */
+.screen-title {
+  margin: 40px 0 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.screen-intro {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-on-dark);
+}
+
+/* A fieldset comes with a border and padding. We don't want them. */
+.choice-group {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.choice-legend {
+  padding: 0;
+}
+
+/* The three cards, stacked with a gap between them */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 24px 0 40px;
+}
+
+/* Highlight word in a screen title, in peach (like the Welcome tagline) */
+.title-accent {
+  color: var(--arkly-peach);
+}
+
+/* ---------- Forms (screens 3, 6 and 7) ---------- */
+
+/* A form is a column too, so its button can sit at the bottom */
+.screen-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+/* ---------- Screen 4: ₦X a week ---------- */
+
+.timeframe-group {
+  margin-top: 24px;
+}
+
+/* A tighter list of choice cards, for short options like "3 months" */
+.choice-list-compact {
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+/* The answer box: light, so it's the first thing the eye lands on */
+.result-card {
+  margin-top: 24px;
+  padding: 24px;
+  color: var(--arkly-ember);
+  background: var(--soft-background);
+  border-radius: 16px;
+}
+
+.result-lead,
+.result-detail {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.result-amount {
+  margin: 8px 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* ---------- Screen 5: Auto-save preview ---------- */
+
+/* Weekly and Monthly side by side, sharing the width equally */
+.choice-list-row {
+  flex-direction: row;
+}
+
+.choice-list-row .choice-card {
+  flex: 1;
+}
+
+.autosave-options {
+  margin-top: 24px;
+}
+
+/* A field that comes straight after a group of choice cards,
+   so it needs space above it (day pickers, ID number, Other amount) */
+.field-spaced {
+  margin: 24px 0 0;
+}
+
+/* "Money tight this week?" A calm box, not a warning */
+.pause-note {
+  margin-top: 24px;
+  padding: 16px;
+  border: 2px dashed var(--text-on-dark);
+  border-radius: 16px;
+}
+
+.pause-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.pause-text {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-on-dark);
+}
+
+/* ---------- Screen 6: Verify your identity (demo) ---------- */
+
+/* "Demo only" banner: peach, so testers can't miss it */
+.demo-banner {
+  margin: 24px 0 0;
+  padding: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--arkly-ember);
+  background: var(--arkly-peach);
+  border-radius: 12px;
+}
+
+/* "Checking your BVN..." line: bigger and bolder than a normal hint,
+   with space above and below so it never touches the button */
+.field-hint.verify-status {
+  margin: 24px 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.verify-success {
+  margin-top: 40px;
+}
+
+/* ---------- Screen 7: First save ---------- */
+
+/* Four amount cards in a 2 by 2 grid */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.save-progress {
+  margin-top: 24px;
+}
+
+/* The progress bar: a dark track... */
+.save-bar {
+  height: 16px;
+  overflow: hidden;
+  background: var(--ember-card);
+  border: 2px solid var(--ember-line);
+  border-radius: 999px;
+}
+
+/* ...with an orange fill. script.js sets its width (for example 0.4%).
+   min-width keeps a tiny sliver visible, so even ₦500 shows progress. */
+.save-bar-fill {
+  width: 0;
+  min-width: 8px;
+  height: 100%;
+  background: var(--arkly-orange);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-bar-fill {
+    transition: none;
+  }
+}
+
+.save-bar-text {
+  margin: 8px 0 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-on-dark);
+}
+
+/* ---------- Screen 8: Celebration ---------- */
+
+/* The space at the top where the badge and confetti appear */
+.celebrate-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+  margin-top: 24px;
+}
+
+/* The round badge with a tick. It "pops" in: grows a little too big,
+   then settles, like a balloon. */
+.celebrate-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--arkly-orange);
+  border-radius: 50%;
+  animation: badge-pop 0.6s ease-out both;
+}
+
+@keyframes badge-pop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Confetti: 12 small dots that start in the middle and fly outwards,
+   fading as they go. Each dot gets its own direction (--x and --y). */
+.confetti span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: var(--arkly-peach);
+  border-radius: 50%;
+  opacity: 0;
+  animation: confetti-burst 1.2s ease-out 0.2s both;
+}
+
+@keyframes confetti-burst {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(0.6); opacity: 0; }
+}
+
+/* Where each dot flies to, and its colour */
+.confetti span:nth-child(1)  { --x: 0;      --y: -80px; }
+.confetti span:nth-child(2)  { --x: 56px;   --y: -56px; background: var(--arkly-orange); }
+.confetti span:nth-child(3)  { --x: 80px;   --y: 0;     background: var(--white); }
+.confetti span:nth-child(4)  { --x: 56px;   --y: 56px; }
+.confetti span:nth-child(5)  { --x: 0;      --y: 80px;  background: var(--arkly-orange); }
+.confetti span:nth-child(6)  { --x: -56px;  --y: 56px;  background: var(--white); }
+.confetti span:nth-child(7)  { --x: -80px;  --y: 0; }
+.confetti span:nth-child(8)  { --x: -56px;  --y: -56px; background: var(--arkly-orange); }
+.confetti span:nth-child(9)  { --x: 120px;  --y: -40px; background: var(--white); }
+.confetti span:nth-child(10) { --x: -120px; --y: -40px; }
+.confetti span:nth-child(11) { --x: 120px;  --y: 40px;  background: var(--arkly-orange); }
+.confetti span:nth-child(12) { --x: -120px; --y: 40px;  background: var(--white); }
+
+.celebrate-title {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.celebrate-message {
+  margin: 16px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--arkly-peach);
+}
+
+/* Everything under the heading is centred on this screen */
+.celebrate-centre {
+  text-align: center;
+}
+
+/* On this screen the bar fills up slowly, so you can watch it grow */
+.celebrate-bar .save-bar-fill {
+  transition: width 1.2s ease-out;
+}
+
+/* A link that looks like a button (used for "Go to my home") */
+a.btn-light {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* LESS MOTION: people who've asked their device for reduced motion
+   get the same screen, just still. No pop, no confetti, no sliding bar. */
+@media (prefers-reduced-motion: reduce) {
+  .celebrate-badge {
+    animation: none;
+  }
+
+  .confetti {
+    display: none;
+  }
+
+  .celebrate-bar .save-bar-fill {
+    transition: none;
+  }
+}
+
+/* ---------- Switch (on/off, built from a real checkbox) ---------- */
+
+/* The whole row is the label, so tapping anywhere on it flips the switch */
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--ember-card);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* The real checkbox: invisible, but still there for keyboards and
+   screen readers. Never display: none, or they couldn't reach it. */
+.switch-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+/* The drawing: a rounded track with a round thumb inside */
+.switch-track {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 32px;
+  background: var(--arkly-ember);
+  border: 2px solid var(--text-on-dark);
+  border-radius: 999px;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background: var(--text-on-dark);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+/* ON: orange track, white thumb slid to the right */
+.switch-input:checked ~ .switch-track {
+  background: var(--arkly-orange);
+  border-color: var(--arkly-orange);
+}
+
+.switch-input:checked ~ .switch-track .switch-thumb {
+  background: var(--white);
+  transform: translateX(24px);
+}
+
+/* Keyboard focus: a white ring around the track */
+.switch-input:focus-visible ~ .switch-track {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* People who've asked their phone for less motion get no sliding */
+@media (prefers-reduced-motion: reduce) {
+  .switch-thumb {
+    transition: none;
+  }
+}
+
+/* ---------- Form field (label + input + hint + error) ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.field-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* The typing box: light, so it stands out on the dark screen */
+.field-input {
+  width: 100%;
+  padding: 16px;
+  font-size: 17px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--soft-background);
+  border: 3px solid var(--soft-background);
+  border-radius: 12px;
+}
+
+.field-input:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* A box with a problem gets a peach edge, next to its message */
+.field-input[aria-invalid="true"] {
+  border-color: var(--arkly-peach);
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-on-dark);
+}
+
+/* A kind error message: peach, bold, with a "!" mark in front */
+.field-error {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--arkly-peach);
+}
+
+.field-error::before {
+  content: "! ";
+}
+
+/* The ₦ sign sits inside the left edge of the amount box */
+.amount-box {
+  position: relative;
+}
+
+.amount-sign {
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.amount-input {
+  padding-left: 40px;
+}
+
+/* ---------- Idea chips (quick suggestions) ---------- */
+
+.chip-label {
+  margin: -8px 0 8px;
+  font-size: 13px;
+  color: var(--text-on-dark);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chip {
+  padding: 8px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--white);
+  background: var(--ember-card);
+  border: 2px solid var(--ember-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--arkly-peach);
+  }
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* ---------- Choice card ---------- */
+/* A big tappable card with a real radio button inside. */
+
+.choice-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--ember-card);
+  border: 3px solid var(--ember-line);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+/* The real radio button: bigger than normal, filled orange when picked */
+.choice-input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--arkly-orange);
+  cursor: pointer;
+}
+
+.choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.choice-hint {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-on-dark);
+}
+
+/* Mouse hover: the edge brightens a little */
+@media (hover: hover) {
+  .choice-card:hover {
+    border-color: var(--arkly-peach);
+  }
+}
+
+/* PICKED: :checked is true for the radio that is selected.
+   :has() lets the card ask "is my radio checked?" and turn orange. */
+.choice-card:has(.choice-input:checked) {
+  border-color: var(--arkly-orange);
+}
+
+/* Keyboard focus: a white ring around the whole card */
+.choice-card:has(.choice-input:focus-visible) {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
 /* ---------- Light button (for dark screens) ---------- */
 
 .btn-light {
@@ -182,8 +852,10 @@ body {
   outline-offset: 3px;
 }
 
-/* Small note on a dark screen: centred, softer light text */
-.welcome-note {
-  text-align: center;
+/* Switched off (disabled) until the user has done what the screen asks.
+   Comes after the hover rule so a mouse can't make it look pressable. */
+.btn-light:disabled {
   color: var(--text-on-dark);
+  background: var(--ember-card);
+  cursor: not-allowed;
 }
