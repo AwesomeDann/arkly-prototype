@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arkly · Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="app-body">
+  <div class="app">
+
+    <!-- Header -->
+    <header class="top-bar">
+      <div>
+        <p class="greeting" id="greeting">Good morning, Ada</p>
+        <p class="greeting-sub">Let's build your future today.</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          <span class="dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Total savings card -->
+    <section class="balance-card" aria-label="Total savings">
+      <div class="balance-head">
+        <span class="balance-badge" aria-hidden="true">₦</span>
+        <span class="balance-label">Total savings</span>
+        <button class="eye-btn" id="toggle-balance" aria-label="Hide balance" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <svg class="balance-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-4M12 20V10M18 20V4"/></svg>
+      </div>
+      <div class="balance-row">
+        <p class="balance-amount" id="balance-amount" data-amount="₦248,500">₦248,500</p>
+        <div class="balance-change">
+          <span class="change-pill">▲ ₦12,000</span>
+          <span class="change-note">saved this month</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick actions -->
+    <nav class="quick-actions" aria-label="Quick actions">
+      <a href="#" class="action">
+        <span class="action-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        Add money
+      </a>
+      <a href="#" class="action">
+        <span class="action-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5"/></svg></span>
+        New goal
+      </a>
+      <a href="#" class="action">
+        <span class="action-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span>
+        Auto-save
+      </a>
+      <a href="#" class="action">
+        <span class="action-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></span>
+        More
+      </a>
+    </nav>
+
+    <!-- Goals -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Your goals</h2>
+        <a href="#" class="see-all">See all <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="goals">
+        <article class="goal-card">
+          <span class="goal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span>
+          <h3>New laptop</h3>
+          <p class="goal-amount">₦180,000 <span>of ₦350,000</span></p>
+          <div class="progress" role="progressbar" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100" aria-label="New laptop progress">
+            <span class="progress-fill progress-51"></span>
+          </div>
+          <p class="goal-note">51% · ₦5,000 a week</p>
+        </article>
+        <article class="goal-card">
+          <span class="goal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>
+          <h3>Rent 2027</h3>
+          <p class="goal-amount">₦60,500 <span>of ₦400,000</span></p>
+          <div class="progress" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="Rent 2027 progress">
+            <span class="progress-fill progress-15"></span>
+          </div>
+          <p class="goal-note">15% · ₦20,000 a month</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Encouragement banner -->
+    <a href="#" class="nudge">
+      <span class="nudge-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21c4 0 7-3 7-7 0-5-5-6-5-11-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 8 0 4 3 7 7 7Z"/></svg>
+      </span>
+      <span class="nudge-text">
+        <strong>You're on a 6-week saving streak!</strong>
+        Keep it going. You're one step closer to your laptop.
+      </span>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+
+    <!-- Recent activity -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Recent activity</h2>
+        <a href="#" class="see-all">See all <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="activity">
+        <li class="activity-item">
+          <span class="activity-icon icon-auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span>
+          <span class="activity-main">
+            <span class="activity-title">Weekly auto-save</span>
+            <span class="activity-sub">New laptop</span>
+          </span>
+          <span class="activity-side">
+            <span class="activity-amount">+ ₦5,000</span>
+            <span class="activity-sub">Today</span>
+          </span>
+        </li>
+        <li class="activity-item">
+          <span class="activity-icon icon-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="activity-main">
+            <span class="activity-title">Added money</span>
+            <span class="activity-sub">Rent 2027</span>
+          </span>
+          <span class="activity-side">
+            <span class="activity-amount">+ ₦20,000</span>
+            <span class="activity-sub">18 Nov 2026</span>
+          </span>
+        </li>
+        <li class="activity-item">
+          <span class="activity-icon icon-reward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg></span>
+          <span class="activity-main">
+            <span class="activity-title">Streak reward</span>
+            <span class="activity-sub">Arkly bonus</span>
+          </span>
+          <span class="activity-side">
+            <span class="activity-amount">+ ₦500</span>
+            <span class="activity-sub">17 Nov 2026</span>
+          </span>
+        </li>
+        <li class="activity-item">
+          <span class="activity-icon icon-out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span class="activity-main">
+            <span class="activity-title">Withdrawal</span>
+            <span class="activity-sub">Emergency fund</span>
+          </span>
+          <span class="activity-side">
+            <span class="activity-amount">− ₦8,000</span>
+            <span class="activity-sub">15 Nov 2026</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bottom navigation -->
+    <nav class="tab-bar" aria-label="Main">
+      <a href="#" class="tab is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>
+        Home
+      </a>
+      <a href="#" class="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>
+        Goals
+      </a>
+      <a href="#" class="tab-save" aria-label="Save now">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </a>
+      <a href="#" class="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>
+        Insights
+      </a>
+      <a href="#" class="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+        Profile
+      </a>
+    </nav>
+
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

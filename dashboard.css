@@ -1,0 +1,501 @@
+/* Dashboard (home) screen. Colours come from the variables in style.css. */
+
+.app-body {
+  background: var(--soft-background);
+}
+
+.app {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px 24px 120px;
+}
+
+/* ---------- Icons (shared) ---------- */
+
+.app svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Header ---------- */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.greeting {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.greeting-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(90, 31, 8, 0.06);
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dot {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  background: var(--arkly-orange);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+
+/* ---------- Total savings card ---------- */
+
+.balance-card {
+  padding: 24px;
+  color: white;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(236, 94, 39, 0.45), transparent 60%),
+    var(--arkly-ember);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(90, 31, 8, 0.25);
+}
+
+.balance-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.balance-badge {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+}
+
+.balance-label {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.eye-btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.eye-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.eye-btn[aria-pressed="true"] {
+  opacity: 0.6;
+}
+
+.balance-bars {
+  margin-left: auto;
+  color: #FFB48F;
+  stroke-width: 2.6;
+}
+
+.balance-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.balance-amount {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.balance-change {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.change-pill {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.change-note {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* ---------- Quick actions ---------- */
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0 40px;
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.action-tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 56px;
+  color: var(--arkly-ember);
+  background: var(--tile);
+  border-radius: 16px;
+  transition: background 0.15s;
+}
+
+.action:hover .action-tile {
+  background: #F8D9C8;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  margin-bottom: 24px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.see-all {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.see-all:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ---------- Goals ---------- */
+
+.goals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.goal-card {
+  padding: 16px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.goal-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--arkly-ember);
+  background: var(--tile);
+  border-radius: 12px;
+}
+
+.goal-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.goal-card h3 {
+  margin: 16px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.goal-amount {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.goal-amount span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.progress {
+  height: 8px;
+  margin: 16px 0 8px;
+  background: var(--tile);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--arkly-orange-dark);
+  border-radius: 999px;
+}
+
+.progress-51 { width: 51%; }
+.progress-15 { width: 15%; }
+
+.goal-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Encouragement banner ---------- */
+
+.nudge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--tile);
+  border-radius: 16px;
+}
+
+.nudge-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: var(--arkly-orange-dark);
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+.nudge-icon svg {
+  fill: var(--arkly-orange);
+  stroke: var(--arkly-orange-dark);
+}
+
+.nudge-text {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.nudge-text strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Recent activity ---------- */
+
+.activity {
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.activity-item + .activity-item {
+  border-top: 1px solid var(--line);
+}
+
+.activity-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.activity-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-auto { color: white; background: var(--arkly-ember); }
+.icon-add { color: var(--arkly-ember); background: var(--tile); }
+.icon-reward { color: white; background: var(--arkly-orange-dark); }
+.icon-out { color: var(--ink); background: #EFEAE6; }
+
+.activity-main,
+.activity-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-side {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.activity-title,
+.activity-amount {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.activity-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Bottom navigation ---------- */
+
+.tab-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 8px 16px 16px;
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 24px rgba(90, 31, 8, 0.06);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tab.is-active {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tab.is-active svg {
+  fill: var(--ink);
+}
+
+.tab-save {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 56px;
+  height: 56px;
+  margin-top: -24px;
+  color: white;
+  background: var(--arkly-orange-dark);
+  border-radius: 50%;
+  box-shadow: 0 8px 16px rgba(201, 72, 26, 0.35);
+}
+
+.tab-save svg {
+  stroke-width: 2.4;
+}
+
+/* Small phones: tighten the money text so it never wraps awkwardly */
+@media (max-width: 360px) {
+  .app { padding-left: 16px; padding-right: 16px; }
+  .balance-amount { font-size: 32px; }
+  .goals { gap: 8px; }
+}

@@ -1,0 +1,19 @@
+# .gitignore tells Git which files to leave out of Arkly's history.
+# One rule per line. A line starting with # is a note for humans.
+
+# Windows creates these hidden files by itself. They aren't part of Arkly.
+Thumbs.db
+desktop.ini
+
+# Mac computers create this one, in case a file ever comes from a Mac.
+.DS_Store
+
+# Settings for Claude's preview tool. Personal to this computer, not part of the app.
+.claude/
+
+# For later phases: downloaded code libraries (very large, can be re-downloaded)
+node_modules/
+
+# For later phases: secret keys and passwords. These must NEVER go to GitHub.
+.env
+.env.*
